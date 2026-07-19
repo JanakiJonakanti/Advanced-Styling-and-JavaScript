@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Frontend Skills Lab: responsive design, JavaScript quiz, carousel, and live weather API demo." />
+  <title>Frontend Skills Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#top">Frontend Skills Lab</a>
+      <div class="nav-links">
+        <a href="#responsive">Responsive</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#carousel">Carousel</a>
+        <a href="#weather">Weather</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-content">
+        <p class="eyebrow">CSS + JavaScript practice</p>
+        <h1>Build responsive, interactive sites with live data.</h1>
+        <p class="hero-text">
+          A complete beginner-friendly project using media queries, DOM state,
+          a quiz, an image carousel, and a weather API fetch.
+        </p>
+        <a class="button" href="#quiz">Start the quiz</a>
+      </div>
+      <div class="hero-panel" aria-label="Learning topics">
+        <div>
+          <span class="panel-number">01</span>
+          <p>Responsive CSS</p>
+        </div>
+        <div>
+          <span class="panel-number">02</span>
+          <p>JavaScript Interactivity</p>
+        </div>
+        <div>
+          <span class="panel-number">03</span>
+          <p>API Fetching</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="responsive" class="section split-section">
+      <div>
+        <p class="eyebrow">Step 1</p>
+        <h2>Responsive design using media queries</h2>
+        <p>
+          Resize the browser window. The layout stacks on small screens and changes
+          into a two-column layout on wider screens. The badge below is shown only
+          on desktop using a custom CSS media query.
+        </p>
+        <span class="desktop-badge">Visible only at 900px and wider</span>
+      </div>
+      <div class="responsive-grid" aria-label="Responsive card examples">
+        <article class="info-card">
+          <h3>Mobile first</h3>
+          <p>Start with a simple single-column layout for small screens.</p>
+        </article>
+        <article class="info-card">
+          <h3>Breakpoints</h3>
+          <p>Use media queries to enhance the design as space increases.</p>
+        </article>
+        <article class="info-card">
+          <h3>Flexible units</h3>
+          <p>Use percentages, rem, clamp, grid, and flexbox for fluid layouts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="section quiz-section">
+      <div class="section-heading">
+        <p class="eyebrow">Step 2A</p>
+        <h2>Interactive JavaScript quiz</h2>
+        <p>Choose an answer and get instant feedback. Your score updates automatically.</p>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-topline">
+          <span id="question-count">Question 1 of 4</span>
+          <span id="score">Score: 0</span>
+        </div>
+        <h3 id="question-text">Loading question...</h3>
+        <div id="answer-list" class="answer-list"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="quiz-actions">
+          <button id="next-question" class="button secondary" type="button">Next question</button>
+          <button id="restart-quiz" class="button ghost" type="button">Restart</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="carousel" class="section carousel-section">
+      <div class="section-heading">
+        <p class="eyebrow">Step 2B</p>
+        <h2>Image carousel</h2>
+        <p>Use previous/next buttons or dot controls. The carousel auto-advances and pauses when hovered.</p>
+      </div>
+
+      <div class="carousel" aria-label="Frontend concept carousel">
+        <div class="carousel-viewport" id="carousel-viewport">
+          <article class="slide active">
+            <div class="slide-visual visual-one"></div>
+            <div class="slide-copy">
+              <h3>Responsive layouts</h3>
+              <p>CSS Grid and Flexbox help interfaces adapt to phones, tablets, and desktops.</p>
+            </div>
+          </article>
+          <article class="slide">
+            <div class="slide-visual visual-two"></div>
+            <div class="slide-copy">
+              <h3>Interactive state</h3>
+              <p>JavaScript tracks clicks, choices, scores, and active carousel slides.</p>
+            </div>
+          </article>
+          <article class="slide">
+            <div class="slide-visual visual-three"></div>
+            <div class="slide-copy">
+              <h3>Live API data</h3>
+              <p>Fetch lets your page request fresh information from services on the web.</p>
+            </div>
+          </article>
+        </div>
+
+        <button class="carousel-btn prev" id="prev-slide" type="button" aria-label="Previous slide">‹</button>
+        <button class="carousel-btn next" id="next-slide" type="button" aria-label="Next slide">›</button>
+        <div class="dots" id="carousel-dots" aria-label="Carousel pagination"></div>
+      </div>
+    </section>
+
+    <section id="weather" class="section weather-section">
+      <div class="section-heading">
+        <p class="eyebrow">Step 3</p>
+        <h2>Fetch weather data from an API</h2>
+        <p>Enter a city name. The app fetches coordinates, then current weather from Open-Meteo.</p>
+      </div>
+
+      <form id="weather-form" class="weather-form">
+        <label for="city-input">City name</label>
+        <div class="weather-row">
+          <input id="city-input" name="city" type="text" value="London" placeholder="Try Tokyo, Paris, Lagos..." required />
+          <button class="button" type="submit">Get weather</button>
+        </div>
+      </form>
+
+      <div id="weather-result" class="weather-result" aria-live="polite">
+        Search for a city to see live weather.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Frontend Skills Lab — HTML, CSS, JavaScript, and API fetching.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
